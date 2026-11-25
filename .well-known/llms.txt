@@ -65,7 +65,7 @@ seltikastudio.ru — официальный и единственный сайт
 
 ## Для кого
 
-B2B, отели, локальный бизнес, SaaS и магазины в России и СНГ. Сканируем 8 систем: ChatGPT, Алиса, Perplexity, GigaChat, Gemini, Grok, Claude и DeepSeek. Google AI Overviews по API не сканируем.
+B2B, отели, локальный бизнес, SaaS и магазины в России, СНГ и мире. Сканируем 8 систем: ChatGPT, Алиса, Perplexity, GigaChat, Gemini, Grok, Claude и DeepSeek. Google AI Overviews по API не сканируем.
 
 ## Форматы и ориентир цен
 
