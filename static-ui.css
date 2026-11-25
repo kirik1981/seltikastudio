@@ -50,3 +50,6 @@ html.js:not(.ui-ready) .reveal:not(.is-on){animation:ss-reveal-failsafe .01s 3s 
 
 /* v6 (2026-11-12): первый экран (H1, подзаголовок, капсула ответа) виден сразу, без анимации появления — не ждёт JS и не задерживает LCP */
 main#content>section:first-of-type .reveal{opacity:1!important;filter:none!important;transform:none!important;transition:none!important;animation:none!important}
+
+/* v7 (2026-11-25, studio-qgap-2026-11-25.2): утилиты mt-16 нет в собранном styles-*.css — H2 с mt-16 (только /prodvizhenie-v-neyrosetyah/) липли к строке кнопок над ними */
+main#content h2.mt-16{margin-top:4rem}
