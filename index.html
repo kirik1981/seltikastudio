@@ -44,9 +44,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="preload" as="image" href="/logo-hero.webp" imagesrcset="/logo-hero-sm.webp 560w, /logo-hero.webp 794w" imagesizes="(max-width:760px) 220px, 310px" fetchpriority="high">
 
 <script src="/form-bridge.js?v=18" defer=""></script>
 
@@ -3081,7 +3080,29 @@ textarea:focus{
 
 }
 
-</style></head>
+</style><style id="hero-c-cookie-bar">
+.hero-logo{inset:17% 18%;z-index:3;transform-style:flat}
+.visual canvas{opacity:.55}
+.opt-c-wrap{width:100%;height:100%;display:grid;place-items:center}
+.opt-c-svg{width:min(100%,336px);height:auto;display:block}
+.m-cell,.m-tip{transition:fill .28s var(--ease),stroke .28s var(--ease)}
+.cookie{left:0;right:0;bottom:0;width:auto;max-height:none;overflow:visible;display:flex;align-items:center;gap:16px;min-height:48px;padding:6px 24px;background:#FFFFFF;border:0;border-top:1px solid #D9E2E8;border-radius:0}
+.cookie h2{font-size:14px;letter-spacing:-.01em;white-space:nowrap;margin:0;flex:none}
+.cookie p{margin:0;font-size:13px;line-height:1.35;flex:1 1 auto;min-width:0}
+.cookie-buttons{display:flex;flex-wrap:nowrap;gap:8px;margin:0;flex:none}
+.cookie .btn{min-height:36px;height:36px;padding:0 14px;font-size:13px;border-radius:10px;white-space:nowrap}
+@media(max-width:768px){
+  .cookie{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px;min-height:0}
+  .cookie h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cookie p{grid-column:1/-1;font-size:12px;line-height:1.35}
+  .cookie-buttons{display:contents}
+  .cookie .btn{width:100%;padding:0 8px;font-size:12px}
+}
+@media(max-width:680px){
+  .cookie{left:0;right:0;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
 
 <body>
 
@@ -3230,8 +3251,72 @@ textarea:focus{
 
           <div class="hero-logo" id="hero-logo">
 
-            <img src="/logo-hero.webp" srcset="/logo-hero-sm.webp 560w,
-                         /logo-hero.webp 794w" sizes="(max-width:760px) 220px, 310px" width="794" height="1067" fetchpriority="high" decoding="async" alt="Металлический символ S студии SELTIKA STUDIO">
+            <div class="opt-c-wrap" role="img" aria-label="Круговая матрица замера 8 систем на 3 прогона">
+  <svg class="opt-c-svg" viewBox="0 0 360 360" width="336" height="336" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="180" cy="180" r="168" fill="#FFFFFF" fill-opacity="0.95" />
+    <circle cx="180" cy="180" r="161" fill="none" stroke="#E2EBF0" stroke-width="1" />
+    
+    <g class="m-sector is-active" data-engine="ChatGPT">
+      <path class="m-cell m-r1" d="M 115.14 109.22 A 96 96 0 0 1 175.81 84.09 L 176.77 106.07 A 74 74 0 0 0 130.01 125.44 Z" fill="#EDF8FF" stroke="#22B8FF" stroke-width="1.2" /><text class="m-rnum" x="147.47" y="104.97" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="1">1</text>
+<path class="m-cell m-r2" d="M 96.9 89.31 A 123 123 0 0 1 174.63 57.12 L 175.59 79.1 A 101 101 0 0 0 111.77 105.53 Z" fill="#EDF8FF" stroke="#22B8FF" stroke-width="1.2" /><text class="m-rnum" x="137.14" y="80.03" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="1">2</text>
+<path class="m-cell m-r3" d="M 78.66 69.41 A 150 150 0 0 1 173.46 30.14 L 174.42 52.12 A 128 128 0 0 0 93.52 85.63 Z" fill="#22B8FF" stroke="#22B8FF" stroke-width="1.2" /><text class="m-rnum" x="126.81" y="55.08" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="1">3</text>
+      <circle class="m-tip" cx="118.39" cy="31.26" r="3.8" fill="#FF8A24" />
+    </g>
+
+    <g class="m-sector" data-engine="DeepSeek">
+      <path class="m-cell m-r1" d="M 184.19 84.09 A 96 96 0 0 1 244.86 109.22 L 229.99 125.44 A 74 74 0 0 0 183.23 106.07 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="212.53" y="104.97" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 185.37 57.12 A 123 123 0 0 1 263.1 89.31 L 248.23 105.53 A 101 101 0 0 0 184.41 79.1 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="222.86" y="80.03" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 186.54 30.14 A 150 150 0 0 1 281.34 69.41 L 266.48 85.63 A 128 128 0 0 0 185.58 52.12 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="233.19" y="55.08" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="241.61" cy="31.26" r="2" fill="#C5D3DC" />
+    </g>
+
+    <g class="m-sector" data-engine="Яндекс Алиса">
+      <path class="m-cell m-r1" d="M 250.78 115.14 A 96 96 0 0 1 275.91 175.81 L 253.93 176.77 A 74 74 0 0 0 234.56 130.01 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="258.53" y="150.97" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 270.69 96.9 A 123 123 0 0 1 302.88 174.63 L 280.9 175.59 A 101 101 0 0 0 254.47 111.77 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="283.47" y="140.64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 290.59 78.66 A 150 150 0 0 1 329.86 173.46 L 307.88 174.42 A 128 128 0 0 0 274.37 93.52 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="308.42" y="130.31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="328.74" cy="118.39" r="2" fill="#C5D3DC" />
+    </g>
+
+    <g class="m-sector" data-engine="GigaChat">
+      <path class="m-cell m-r1" d="M 275.91 184.19 A 96 96 0 0 1 250.78 244.86 L 234.56 229.99 A 74 74 0 0 0 253.93 183.23 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="258.53" y="216.03" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 302.88 185.37 A 123 123 0 0 1 270.69 263.1 L 254.47 248.23 A 101 101 0 0 0 280.9 184.41 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="283.47" y="226.36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 329.86 186.54 A 150 150 0 0 1 290.59 281.34 L 274.37 266.48 A 128 128 0 0 0 307.88 185.58 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="308.42" y="236.69" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="328.74" cy="241.61" r="2" fill="#C5D3DC" />
+    </g>
+
+    <g class="m-sector" data-engine="Grok">
+      <path class="m-cell m-r1" d="M 244.86 250.78 A 96 96 0 0 1 184.19 275.91 L 183.23 253.93 A 74 74 0 0 0 229.99 234.56 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="212.53" y="262.03" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 263.1 270.69 A 123 123 0 0 1 185.37 302.88 L 184.41 280.9 A 101 101 0 0 0 248.23 254.47 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="222.86" y="286.97" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 281.34 290.59 A 150 150 0 0 1 186.54 329.86 L 185.58 307.88 A 128 128 0 0 0 266.48 274.37 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="233.19" y="311.92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="241.61" cy="328.74" r="2" fill="#C5D3DC" />
+    </g>
+
+    <g class="m-sector" data-engine="Claude">
+      <path class="m-cell m-r1" d="M 175.81 275.91 A 96 96 0 0 1 115.14 250.78 L 130.01 234.56 A 74 74 0 0 0 176.77 253.93 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="147.47" y="262.03" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 174.63 302.88 A 123 123 0 0 1 96.9 270.69 L 111.77 254.47 A 101 101 0 0 0 175.59 280.9 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="137.14" y="286.97" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 173.46 329.86 A 150 150 0 0 1 78.66 290.59 L 93.52 274.37 A 128 128 0 0 0 174.42 307.88 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="126.81" y="311.92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="118.39" cy="328.74" r="2" fill="#C5D3DC" />
+    </g>
+
+    <g class="m-sector" data-engine="Gemini">
+      <path class="m-cell m-r1" d="M 109.22 244.86 A 96 96 0 0 1 84.09 184.19 L 106.07 183.23 A 74 74 0 0 0 125.44 229.99 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="101.47" y="216.03" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 89.31 263.1 A 123 123 0 0 1 57.12 185.37 L 79.1 184.41 A 101 101 0 0 0 105.53 248.23 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="76.53" y="226.36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 69.41 281.34 A 150 150 0 0 1 30.14 186.54 L 52.12 185.58 A 128 128 0 0 0 85.63 266.48 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="51.58" y="236.69" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="31.26" cy="241.61" r="2" fill="#C5D3DC" />
+    </g>
+
+    <g class="m-sector" data-engine="Perplexity">
+      <path class="m-cell m-r1" d="M 84.09 175.81 A 96 96 0 0 1 109.22 115.14 L 125.44 130.01 A 74 74 0 0 0 106.07 176.77 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="101.47" y="150.97" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">1</text>
+<path class="m-cell m-r2" d="M 57.12 174.63 A 123 123 0 0 1 89.31 96.9 L 105.53 111.77 A 101 101 0 0 0 79.1 175.59 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="76.53" y="140.64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#1C1B19" opacity="0">2</text>
+<path class="m-cell m-r3" d="M 30.14 173.46 A 150 150 0 0 1 69.41 78.66 L 85.63 93.52 A 128 128 0 0 0 52.12 174.42 Z" fill="#F7F9FA" stroke="#CFDCE3" stroke-width="1" /><text class="m-rnum" x="51.58" y="130.31" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500" fill="#FFFFFF" opacity="0">3</text>
+      <circle class="m-tip" cx="31.26" cy="118.39" r="2" fill="#C5D3DC" />
+    </g>
+    <circle cx="180" cy="180" r="65" fill="#FFFFFF" stroke="#C9D7E0" stroke-width="1.25" />
+    <text x="180" y="177" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="28" font-weight="500" fill="#1C1B19" letter-spacing="-0.02em">8×3</text>
+    <rect x="166" y="187" width="28" height="2" rx="1" fill="#FF8A24" />
+    <text x="180" y="206" text-anchor="middle" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="#2F4A5C" letter-spacing="0.12em">ЗАМЕР</text>
+  </svg>
+</div>
 
           </div>
 
@@ -5414,11 +5499,7 @@ textarea:focus{
         0 :
         Math.sin(time * .9) * 7;
 
-      logo.style.transform =
-        "perspective(950px) " +
-        "translate3d(0," + floatY + "px,0) " +
-        "rotateX(" + (-currentY * 9) + "deg) " +
-        "rotateY(" + (currentX * 13) + "deg)";
+      logo.style.transform = "translate3d(0," + (floatY * 0.45) + "px,0)";
 
     }
 
@@ -6477,50 +6558,35 @@ textarea:focus{
 
 
 
-<script id="ss22-logo-fallback">
+<script id="hero-option-js">
 
 (function(){
-
-  "use strict";
-
-  var logo = document.querySelector(
-    "#hero-logo img"
-  );
-
-  if(!logo){
-    return;
-  }
-
-  function fallback(){
-
-    if(logo.dataset.ss22Fallback){
-      return;
-    }
-
-    logo.dataset.ss22Fallback = "true";
-
-    logo.removeAttribute("srcset");
-    logo.removeAttribute("sizes");
-
-    logo.src = "/favicon.svg";
-
-    logo.alt = "SELTIKA STUDIO";
-
-    logo.style.width = "65%";
-    logo.style.height = "65%";
-    logo.style.objectFit = "contain";
-
-  }
-
-  logo.addEventListener(
-    "error",
-    fallback
-  );
-
-  if(logo.complete && logo.naturalWidth === 0){
-    fallback();
-  }
-
+  const sectors = Array.from(document.querySelectorAll(".m-sector"));
+  document.querySelectorAll(".engine").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      const target = btn.dataset.engine;
+      sectors.forEach(function(sec){
+        const active = sec.dataset.engine === target;
+        sec.querySelectorAll(".m-cell").forEach(function(cell, rIdx){
+          if (active) {
+            cell.setAttribute("fill", rIdx === 2 ? "#22B8FF" : "#EDF8FF");
+            cell.setAttribute("stroke", "#22B8FF");
+            cell.setAttribute("stroke-width", "1.2");
+          } else {
+            cell.setAttribute("fill", "#F7F9FA");
+            cell.setAttribute("stroke", "#CFDCE3");
+            cell.setAttribute("stroke-width", "1");
+          }
+        });
+        sec.querySelectorAll(".m-rnum").forEach(function(lbl){
+          lbl.setAttribute("opacity", active ? "1" : "0");
+        });
+        const tip = sec.querySelector(".m-tip");
+        tip.setAttribute("r", active ? "3.8" : "2");
+        tip.setAttribute("fill", active ? "#FF8A24" : "#C5D3DC");
+      });
+    });
+  });
 })();
 
 </script></body></html>
