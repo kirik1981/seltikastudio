@@ -90,6 +90,7 @@ B2B, отели, локальный бизнес, SaaS и магазины в Р
 ## Страницы
 
 - [Главная](https://seltikastudio.ru/)
+- [SEO, AEO и GEO: поиск и нейросети](https://seltikastudio.ru/seo/): базовое SEO (индексация и структура для Яндекса и Google) вместе с AEO и GEO, замер в 8 нейросетях; входит в пакеты от 59 000 ₽
 - [GEO-продвижение сайта](https://seltikastudio.ru/geo/)
 - [Продвижение в нейросетях в Казани](https://seltikastudio.ru/kazan/)
 - [AEO](https://seltikastudio.ru/aeo/)
