@@ -1888,47 +1888,238 @@ details[open] .plus{transform:rotate(45deg)}
   );
 }
 
-/* INDUSTRIES */
+/* INDUSTRIES: product UI mini-cards (niche factors) */
 
 .industry-grid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  border-block:1px solid var(--line);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
 }
 
 .industry{
-  display:flex;
-  flex-direction:column;
+  display:grid;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  grid-template-rows:auto auto auto 1fr auto;
+  grid-template-areas:
+    "top top"
+    "ui ui"
+    "title link"
+    "copy link";
+  column-gap:clamp(24px,2.6vw,44px);
+  row-gap:12px;
   min-width:0;
-  gap:20px;
-  padding:30px 25px;
-  transition:background-color .3s;
+  padding:clamp(24px,2.2vw,32px);
+  background:var(--white);
+  border:1px solid rgba(28,27,25,.09);
+  transition:border-color .25s var(--ease),transform .25s var(--ease);
 }
 
-.industry+.industry{border-left:1px solid var(--line)}
+.industry:hover{
+  border-color:#C5D6E0;
+  transform:translateY(-2px);
+}
 
-.industry:hover{background:var(--surface)}
+.industry:focus-visible{
+  outline:3px solid var(--steel);
+  outline-offset:3px;
+}
 
-.industry-visual{
-  height:160px;
-  width:100%;
+.niche-top{
+  grid-area:top;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:16px;
+  margin-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+
+.niche-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
   color:var(--steel);
 }
 
-.industry-visual svg{width:100%;height:100%}
-
-.industry-visual .moving{
-  transform-origin:center;
-  transition:transform .7s var(--ease);
+.niche-tag i{
+  width:7px;
+  height:7px;
+  background:var(--cyan);
 }
 
-.industry:hover .moving{transform:translateY(-9px)}
+.industry:nth-child(even) .niche-tag i{background:var(--orange)}
 
-.industry h3{font-size:25px}
+.niche-stage{
+  grid-area:ui;
+  align-self:stretch;
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding:18px;
+  background:var(--surface);
+  border:1px solid var(--line);
+}
 
-.industry p{font-size:15px;color:var(--steel)}
+.industry h3{
+  grid-area:title;
+  align-self:start;
+  margin-top:8px;
+  font-size:clamp(23px,1.9vw,29px);
+  line-height:1.15;
+}
 
-.industry .text-link{margin-top:auto}
+.industry p{
+  grid-area:copy;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--steel);
+}
+
+.industry .text-link{
+  grid-area:link;
+  align-self:end;
+  justify-self:end;
+}
+
+/* mini product UI */
+
+.nui{
+  width:100%;
+  background:var(--white);
+  border:1px solid rgba(28,27,25,.10);
+  box-shadow:0 1px 0 rgba(28,27,25,.03),0 10px 24px -18px rgba(47,74,92,.35);
+  font-family:var(--font);
+  transition:transform .45s var(--ease),box-shadow .45s var(--ease);
+}
+
+.industry:hover .nui{
+  transform:translateY(-3px);
+  box-shadow:0 1px 0 rgba(28,27,25,.03),0 18px 30px -18px rgba(47,74,92,.42);
+}
+
+.nui-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:38px;
+  padding:0 14px;
+  border-bottom:1px solid var(--line);
+}
+
+.nui-title{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:-.005em;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.nui-code{
+  flex:none;
+  font-size:10px;
+  letter-spacing:.06em;
+  color:var(--muted);
+}
+
+.nui-q{
+  padding:10px 13px 9px;
+  background:#FBFCFD;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  line-height:1.45;
+  font-weight:500;
+  color:var(--steel);
+}
+
+.nui-q b{
+  font-weight:700;
+  color:var(--ink);
+}
+
+.nui-rows{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+
+.nui-row{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  min-height:40px;
+  padding:6px 14px;
+}
+
+.nui-row+.nui-row{border-top:1px solid #EEF2F5}
+
+.nui-idx{
+  font-size:10px;
+  letter-spacing:.04em;
+  color:#8A98A3;
+}
+
+.nui-label{
+  font-size:13.5px;
+  line-height:1.3;
+  font-weight:600;
+  color:var(--ink);
+}
+
+.nui-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:22px;
+  padding:0 8px 0 7px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--white);
+  font-size:11px;
+  line-height:1;
+  font-weight:600;
+  color:var(--steel);
+  white-space:nowrap;
+}
+
+.nui-pill i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 0 3px rgba(34,184,255,.14);
+}
+
+.nui-pill.is-warm i{
+  background:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,138,36,.16);
+}
+
+.nui-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:32px;
+  padding:0 13px;
+  border-top:1px solid var(--line);
+  background:#FBFCFD;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.nui-foot .mono{
+  flex:none;
+  font-size:10px;
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
 
 /* LAB */
 
@@ -2253,13 +2444,15 @@ details[open]>p{
   .nav a{font-size:13px}
   .header-cta{font-size:13px;padding-inline:15px}
   .wordmark{font-size:19px}
-  .industry-grid{grid-template-columns:1fr 1fr}
-  .industry:nth-child(3){border-left:0}
-  .industry:nth-child(n+3){border-top:1px solid var(--line)}
   .matrix-row{grid-template-columns:88px repeat(3,minmax(0,1fr))}
   .matrix-label{font-size:12px}
   .matrix-run{gap:3px;padding:5px}
   .routing-bottom{align-items:flex-start;flex-direction:column}
+}
+
+@media(max-width:1100px){
+  .industry{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"top" "ui" "title" "copy" "link"}
+  .niche-stage{padding:14px;margin:4px 0 8px}
 }
 
 @media(max-width:1000px){
@@ -2426,9 +2619,7 @@ details[open]>p{
   .price-note{flex-direction:column;align-items:flex-start}
   .calc-result{padding:25px}
   .calc-price{font-size:clamp(39px,10vw,65px)}
-  .industry{padding:23px 15px}
-  .industry-visual{height:120px}
-  .industry h3{font-size:21px}
+  .industry h3{font-size:22px}
   .industry p{font-size:14px}
   .research-record{gap:15px}
   .research-record>div+div{padding-left:15px}
@@ -2457,9 +2648,9 @@ details[open]>p{
   .hero-line+.hero-line::before{content:" "}
   .actions .btn{width:100%}
   .industry-grid{grid-template-columns:1fr}
-  .industry+.industry{border-left:0;border-top:1px solid var(--line)}
-  .industry{padding:25px 0;gap:15px}
-  .industry-visual{height:145px}
+  .industry{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"top" "ui" "title" "copy" "link";padding:20px;row-gap:10px}
+  .niche-stage{padding:12px;margin:4px 0 10px}
+  .niche-top{margin-bottom:4px}
   .industry h3{font-size:24px}
   .industry p{font-size:16px}
   .hero-commercial{display:grid;grid-template-columns:1fr 1fr}
@@ -3816,21 +4007,21 @@ details[open]>p{
     <div class="industry-grid">
 
       <a class="industry" href="https://seltikastudio.ru/geo-b2b/">
-        <span class="mono muted">01 / B2B</span>
-        <div class="industry-visual">
-          <svg viewBox="0 0 240 160" fill="none" aria-hidden="true">
-            <g stroke="#A7BDCA">
-              <path d="M15 130L120 76L225 130L120 155Z"/>
-              <path d="M15 112L120 58L225 112L120 137Z"/>
-              <path d="M15 94L120 40L225 94L120 119Z"/>
-            </g>
-            <g class="moving" stroke="#2F4A5C" stroke-width="1.5">
-              <path d="M48 75L120 38L192 75L120 110Z" fill="white"/>
-              <path d="M48 75V45L120 10L192 45V75"/>
-              <path d="M48 45L120 79L192 45M120 79V110"/>
-            </g>
-            <circle cx="120" cy="79" r="4" fill="#FF8A24"/>
-          </svg>
+        <div class="niche-top">
+          <span class="niche-tag mono"><i></i> 01 / B2B</span>
+        </div>
+        <div class="niche-stage" aria-hidden="true">
+          <div class="nui">
+            <div class="nui-head"><span class="nui-title">Карточка поставщика</span><span class="nui-code mono">B2B</span></div>
+            <p class="nui-q">Запрос: <b>«поставщик оборудования с нужными характеристиками»</b></p>
+            <ul class="nui-rows">
+            <li class="nui-row"><span class="nui-idx mono">01</span><span class="nui-label">ТТХ и параметры</span><span class="nui-pill"><i></i>в таблице</span></li>
+            <li class="nui-row"><span class="nui-idx mono">02</span><span class="nui-label">ГОСТ / ТУ</span><span class="nui-pill"><i></i>указаны</span></li>
+            <li class="nui-row"><span class="nui-idx mono">03</span><span class="nui-label">ИНН и реквизиты</span><span class="nui-pill"><i></i>на сайте</span></li>
+            <li class="nui-row"><span class="nui-idx mono">04</span><span class="nui-label">Условия поставки</span><span class="nui-pill is-warm"><i></i>описаны</span></li>
+            </ul>
+            <div class="nui-foot"><span>Что сверяют поиск и нейросети</span><span class="mono">CHECK</span></div>
+          </div>
         </div>
         <h3>B2B и промышленность</h3>
         <p>Кого выбрать для поставки оборудования
@@ -3839,21 +4030,21 @@ details[open]>p{
       </a>
 
       <a class="industry" href="https://seltikastudio.ru/aeo-saas/">
-        <span class="mono muted">02 / SOFTWARE</span>
-        <div class="industry-visual">
-          <svg viewBox="0 0 240 160" fill="none" aria-hidden="true">
-            <g stroke="#B4C7D2">
-              <circle cx="120" cy="80" r="65" stroke-dasharray="2 4"/>
-              <circle cx="120" cy="80" r="47"/>
-              <path d="M25 80H215M120 5V155"/>
-            </g>
-            <g class="moving" stroke="#2F4A5C">
-              <path d="M120 25L170 52V108L120 135L70 108V52Z"/>
-              <path d="M70 52L120 80L170 52M120 80V135"/>
-              <path d="M70 108L170 52M70 52L170 108"/>
-            </g>
-            <circle cx="120" cy="80" r="6" fill="#22B8FF"/>
-          </svg>
+        <div class="niche-top">
+          <span class="niche-tag mono"><i></i> 02 / SOFTWARE</span>
+        </div>
+        <div class="niche-stage" aria-hidden="true">
+          <div class="nui">
+            <div class="nui-head"><span class="nui-title">Карточка сервиса</span><span class="nui-code mono">SAAS</span></div>
+            <p class="nui-q">Запрос: <b>«сервис для автоматизации и интеграции»</b></p>
+            <ul class="nui-rows">
+            <li class="nui-row"><span class="nui-idx mono">01</span><span class="nui-label">Интеграции и API</span><span class="nui-pill"><i></i>описаны</span></li>
+            <li class="nui-row"><span class="nui-idx mono">02</span><span class="nui-label">Тарифы и внедрение</span><span class="nui-pill"><i></i>открыты</span></li>
+            <li class="nui-row"><span class="nui-idx mono">03</span><span class="nui-label">Безопасность и SLA</span><span class="nui-pill"><i></i>указаны</span></li>
+            <li class="nui-row"><span class="nui-idx mono">04</span><span class="nui-label">Документация</span><span class="nui-pill is-warm"><i></i>доступна</span></li>
+            </ul>
+            <div class="nui-foot"><span>Прозрачные данные о продукте</span><span class="mono">API / SLA</span></div>
+          </div>
         </div>
         <h3>IT и SaaS</h3>
         <p>Какой сервис подойдёт для автоматизации
@@ -3862,22 +4053,21 @@ details[open]>p{
       </a>
 
       <a class="industry" href="https://seltikastudio.ru/ecommerce/">
-        <span class="mono muted">03 / COMMERCE</span>
-        <div class="industry-visual">
-          <svg viewBox="0 0 240 160" fill="none" aria-hidden="true">
-            <g stroke="#A7BDCA">
-              <rect x="30" y="20" width="48" height="48"/>
-              <rect x="96" y="20" width="48" height="48"/>
-              <rect x="162" y="20" width="48" height="48"/>
-              <rect x="30" y="90" width="48" height="48"/>
-              <rect x="162" y="90" width="48" height="48"/>
-            </g>
-            <g class="moving" stroke="#2F4A5C">
-              <rect x="96" y="90" width="48" height="48" fill="#F7F9FA"/>
-              <path d="M96 90L120 75L168 75L144 90M144 138L168 123V75"/>
-            </g>
-            <circle cx="120" cy="114" r="5" fill="#FF8A24"/>
-          </svg>
+        <div class="niche-top">
+          <span class="niche-tag mono"><i></i> 03 / COMMERCE</span>
+        </div>
+        <div class="niche-stage" aria-hidden="true">
+          <div class="nui">
+            <div class="nui-head"><span class="nui-title">Карточка товара</span><span class="nui-code mono">SKU</span></div>
+            <p class="nui-q">Запрос: <b>«где купить и что сравнить перед заказом»</b></p>
+            <ul class="nui-rows">
+            <li class="nui-row"><span class="nui-idx mono">01</span><span class="nui-label">Модель и характеристики</span><span class="nui-pill"><i></i>заполнены</span></li>
+            <li class="nui-row"><span class="nui-idx mono">02</span><span class="nui-label">Цена и наличие</span><span class="nui-pill"><i></i>актуальны</span></li>
+            <li class="nui-row"><span class="nui-idx mono">03</span><span class="nui-label">Доставка и возврат</span><span class="nui-pill"><i></i>описаны</span></li>
+            <li class="nui-row"><span class="nui-idx mono">04</span><span class="nui-label">Отзывы покупателей</span><span class="nui-pill is-warm"><i></i>на странице</span></li>
+            </ul>
+            <div class="nui-foot"><span>Структурированные данные о товаре</span><span class="mono">OFFER</span></div>
+          </div>
         </div>
         <h3>Интернет-магазины</h3>
         <p>Где купить нужный товар и какие характеристики
@@ -3886,21 +4076,21 @@ details[open]>p{
       </a>
 
       <a class="industry" href="https://seltikastudio.ru/local/">
-        <span class="mono muted">04 / LOCAL</span>
-        <div class="industry-visual">
-          <svg viewBox="0 0 240 160" fill="none" aria-hidden="true">
-            <g stroke="#B8CAD6">
-              <path d="M20 30L215 130M20 65L180 145M65 10L225 95"/>
-              <path d="M30 140L215 45M15 105L175 20M85 150L225 78"/>
-              <ellipse cx="120" cy="105" rx="68" ry="32"/>
-              <ellipse cx="120" cy="105" rx="45" ry="20"/>
-            </g>
-            <g class="moving" stroke="#2F4A5C">
-              <path d="M120 105C120 105 88 70 88 48A32 32 0 0 1 152 48C152 70 120 105 120 105Z" fill="white"/>
-              <circle cx="120" cy="48" r="12" fill="#22B8FF"/>
-            </g>
-            <circle cx="120" cy="105" r="4" fill="#FF8A24"/>
-          </svg>
+        <div class="niche-top">
+          <span class="niche-tag mono"><i></i> 04 / LOCAL</span>
+        </div>
+        <div class="niche-stage" aria-hidden="true">
+          <div class="nui">
+            <div class="nui-head"><span class="nui-title">Карточка компании</span><span class="nui-code mono">NAP</span></div>
+            <p class="nui-q">Запрос: <b>«к кому обратиться за услугой в своём городе»</b></p>
+            <ul class="nui-rows">
+            <li class="nui-row"><span class="nui-idx mono">01</span><span class="nui-label">Город и филиалы</span><span class="nui-pill"><i></i>указаны</span></li>
+            <li class="nui-row"><span class="nui-idx mono">02</span><span class="nui-label">Адрес и график</span><span class="nui-pill"><i></i>совпадают</span></li>
+            <li class="nui-row"><span class="nui-idx mono">03</span><span class="nui-label">Карты и справочники</span><span class="nui-pill"><i></i>заполнены</span></li>
+            <li class="nui-row"><span class="nui-idx mono">04</span><span class="nui-label">Отзывы клиентов</span><span class="nui-pill is-warm"><i></i>свежие</span></li>
+            </ul>
+            <div class="nui-foot"><span>Единые данные о компании</span><span class="mono">NAP</span></div>
+          </div>
         </div>
         <h3>Локальный бизнес</h3>
         <p>К кому обратиться за услугой в своём городе
