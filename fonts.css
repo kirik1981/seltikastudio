@@ -1,6 +1,6 @@
-/* fonts.css (2026-11-12) — шрифты сайта с собственного домена вместо Google Fonts.
-   Manrope, IBM Plex Mono — лицензия SIL Open Font License 1.1 (см. /assets/fonts/OFL.txt).
-   Подмножества: cyrillic, cyrillic-ext, latin, latin-ext (₽ — в latin-ext, № — в cyrillic). font-display: swap. */
+/* fonts.css (2026-11-12): шрифты сайта с собственного домена вместо Google Fonts.
+   Manrope, IBM Plex Mono: лицензия SIL Open Font License 1.1 (см. /assets/fonts/OFL.txt).
+   Подмножества: cyrillic, cyrillic-ext, latin, latin-ext (₽: в latin-ext, №: в cyrillic). font-display: swap. */
 /* IBM Plex Mono 400 latin-ext */
 @font-face {
   font-family: 'IBM Plex Mono';
