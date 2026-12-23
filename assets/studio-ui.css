@@ -3739,3 +3739,31 @@ details.faq-item summary:has(.faq-plus)::after {
 .ss-legacy-body p.flex.flex-wrap.gap-x-4 {
   gap: 10px;
 }
+
+/* Cookie banner footer clearance (prevents overlapping footer links on 390px and 1440px) */
+body.ss-cookie-visible .ss-footer {
+  padding-bottom: 120px;
+}
+@media (max-width: 640px) {
+  body.ss-cookie-visible .ss-footer {
+    padding-bottom: 168px;
+  }
+}
+
+/* Active state alignment for aria-pressed buttons in #home */
+.engine-route-labels button[aria-pressed="true"] {
+  background: rgba(34, 184, 255, 0.16);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.routing .pill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--ground);
+}
+.calc-band i {
+  width: 100%;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease);
+}

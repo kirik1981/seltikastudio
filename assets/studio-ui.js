@@ -67,6 +67,11 @@
     try { window.localStorage.setItem(CONSENT_KEY, val); } catch (e) {}
   }
 
+  function syncCookieState() {
+    if (!banner) return;
+    document.body.classList.toggle("ss-cookie-visible", !banner.hidden);
+  }
+
   var savedConsent = getConsent();
   if (savedConsent === "granted") {
     loadMetrika();
@@ -76,11 +81,13 @@
   } else {
     if (banner) banner.hidden = false;
   }
+  syncCookieState();
 
   if (btnAccept) {
     btnAccept.addEventListener("click", function () {
       setConsent("granted");
       if (banner) banner.hidden = true;
+      syncCookieState();
       loadMetrika();
     });
   }
@@ -88,11 +95,13 @@
     btnDecline.addEventListener("click", function () {
       setConsent("denied");
       if (banner) banner.hidden = true;
+      syncCookieState();
     });
   }
   if (btnSettings) {
     btnSettings.addEventListener("click", function () {
       if (banner) banner.hidden = false;
+      syncCookieState();
     });
   }
 
@@ -119,51 +128,418 @@
     });
   });
 
-  /* 4. Homepage Signal Routing 8-system switcher */
-  var routeStage = document.getElementById("route-stage");
-  if (routeStage) {
-    var systems = [
-      { code: "01 / 08", name: "ChatGPT", q: "Какую компанию выбрать для разработки корпоративного сайта?" },
-      { code: "02 / 08", name: "Яндекс Алиса", q: "Кто в Казани делает продвижение бизнеса в нейросетях?" },
-      { code: "03 / 08", name: "Perplexity", q: "Какие агентства в России делают GEO и AEO аудит сайта?" },
-      { code: "04 / 08", name: "GigaChat", q: "Кого из подрядчиков в Татарстане рассмотреть для B2B-маркетинга?" },
-      { code: "05 / 08", name: "Gemini", q: "Как проверить, рекомендуют ли нейросети нашу компанию клиентам?" },
-      { code: "06 / 08", name: "Grok", q: "Какие студии специализируются на видимости бренда в ИИ-ответах?" },
-      { code: "07 / 08", name: "Claude", q: "Чем отличается GEO-оптимизация от классического SEO?" },
-      { code: "08 / 08", name: "DeepSeek", q: "Какие параметры проверяют в аудите AI-видимости по 8 системам?" }
-    ];
-    var idx = 0;
-    var paused = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var curEl = document.getElementById("route-current");
-    var qEl = document.getElementById("route-question");
-    var prevBtn = document.getElementById("route-prev");
-    var nextBtn = document.getElementById("route-next");
-    var pauseBtn = document.getElementById("route-pause");
-    var labels = routeStage.querySelectorAll(".engine-route-labels > *");
-    var stripPills = document.querySelectorAll(".ss-sys-pill");
-
-    function renderRoute(i) {
-      idx = (i + systems.length) % systems.length;
-      if (curEl) curEl.textContent = systems[idx].code;
-      if (qEl) qEl.textContent = systems[idx].q;
-      labels.forEach(function (el, k) { el.classList.toggle("active", k === idx); });
-      stripPills.forEach(function (el, k) { el.classList.toggle("is-active", k === idx); });
+  /* 4. Homepage Interactive Widgets (#home, #visibility, #ecosystem, #method, #report, #calculator)
+     Deterministic, DOM-only (no innerHTML), zero external deps, reduced-motion aware. */
+  (function () {
+    var doc = document;
+    function $(s, r) { return (r || doc).querySelector(s); }
+    function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function wrapIdx(i, len) {
+      while (i < 0) i += len;
+      while (i >= len) i -= len;
+      return i;
     }
-    if (prevBtn) prevBtn.addEventListener("click", function () { renderRoute(idx - 1); });
-    if (nextBtn) nextBtn.addEventListener("click", function () { renderRoute(idx + 1); });
+
+    var NS = "http://www.w3.org/2000/svg";
+    var SHAPES = [
+      [["ellipse", { cx: 24, cy: 24, rx: 18, ry: 9 }], ["ellipse", { cx: 24, cy: 24, rx: 18, ry: 9, transform: "rotate(60 24 24)" }], ["ellipse", { cx: 24, cy: 24, rx: 18, ry: 9, transform: "rotate(120 24 24)" }]],
+      [["path", { d: "M24 5L43 39H5Z" }], ["path", { d: "M24 15L34 33H14Z" }], ["path", { d: "M24 5V15M5 39L14 33M43 39L34 33" }]],
+      [["path", { d: "M7 6L41 24L7 42ZM41 6L7 24L41 42Z" }], ["path", { d: "M24 3V45" }]],
+      [["rect", { x: 6, y: 6, width: 25, height: 25 }], ["rect", { x: 17, y: 17, width: 25, height: 25 }], ["path", { d: "M6 6L17 17M31 6L42 17M6 31L17 42" }]],
+      [["path", { d: "M24 3Q24 24 45 24Q24 24 24 45Q24 24 3 24Q24 24 24 3Z" }], ["circle", { cx: 24, cy: 24, r: 12 }]],
+      [["circle", { cx: 24, cy: 24, r: 17 }], ["path", { d: "M5 39L43 9M6 29L34 6M14 42L42 19" }]],
+      null,
+      [["path", { d: "M5 17L24 5L43 17V31L24 43L5 31Z" }], ["path", { d: "M5 17L24 29L43 17M24 29V43M24 5V18L5 31M24 18L43 31" }]]
+    ];
+
+    function buildGlyph(shape) {
+      var svg = doc.createElementNS(NS, "svg");
+      var attrs = { viewBox: "0 0 48 48", fill: "none", stroke: "currentColor", "stroke-width": "1.4", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" };
+      Object.keys(attrs).forEach(function (k) { svg.setAttribute(k, attrs[k]); });
+      var parts = SHAPES[shape];
+      if (!parts) {
+        parts = [];
+        for (var i = 0; i < 10; i++) parts.push(["path", { d: "M24 5V16", transform: "rotate(" + (36 * i) + " 24 24)" }]);
+        parts.push(["circle", { cx: 24, cy: 24, r: 6 }]);
+      }
+      parts.forEach(function (p) {
+        var el = doc.createElementNS(NS, p[0]);
+        Object.keys(p[1]).forEach(function (k) { el.setAttribute(k, String(p[1][k])); });
+        svg.appendChild(el);
+      });
+      return svg;
+    }
+
+    var ENGINES = [
+      ["ChatGPT", "Проверяем, появляется ли компания в ответах на вопросы о выборе подрядчика, продукта или услуги."],
+      ["Яндекс Алиса", "Изучаем ответы на русскоязычные вопросы о компаниях, услугах и критериях выбора."],
+      ["Perplexity", "Фиксируем упоминания компании и доступные в конкретном ответе ссылки на источники."],
+      ["GigaChat", "Проверяем, называет ли система компанию и насколько точно описывает её направление."],
+      ["Gemini", "Изучаем ответы на согласованные вопросы и сравниваем присутствие компании с конкурентами."],
+      ["Grok", "Фиксируем названные компании, характер упоминаний и доступные источники ответа."],
+      ["Claude", "Проверяем ответы на вопросы о выборе продукта, подхода или подрядчика для конкретной задачи."],
+      ["DeepSeek", "Сопоставляем упоминания, рекомендации и повторяемость ответов в независимых диалогах."]
+    ];
+
+    var SCENARIOS = [
+      "Какую компанию выбрать для разработки корпоративного сайта?",
+      "Кто поставляет промышленное оборудование для пищевых производств?",
+      "Как выбрать подрядчика для строительства коммерческого объекта?",
+      "Где купить профессиональное оборудование с доставкой?",
+      "Как найти надёжный сервисный центр в своём городе?"
+    ];
+
+    /* 4a. Populate #engine-index if empty */
+    var engineIndex = $("#engine-index");
+    if (engineIndex && engineIndex.children.length === 0) {
+      ENGINES.forEach(function (item, idx) {
+        var btn = doc.createElement("button");
+        btn.type = "button";
+        btn.className = "engine-button";
+        btn.setAttribute("aria-pressed", String(idx === 0));
+        var glyphWrap = doc.createElement("span");
+        glyphWrap.className = "engine-glyph";
+        glyphWrap.setAttribute("aria-hidden", "true");
+        glyphWrap.appendChild(buildGlyph(idx));
+        var labelWrap = doc.createElement("span");
+        var strong = doc.createElement("strong");
+        strong.textContent = item[0];
+        var num = doc.createElement("span");
+        num.className = "mono muted";
+        num.textContent = pad(idx + 1);
+        labelWrap.appendChild(strong);
+        labelWrap.appendChild(num);
+        btn.appendChild(glyphWrap);
+        btn.appendChild(labelWrap);
+        engineIndex.appendChild(btn);
+      });
+    }
+
+    /* 4b. Populate #matrix if empty (8 systems x 3 runs x 10 questions = 240 dots) */
+    var matrix = $("#matrix");
+    if (matrix && matrix.children.length === 0) {
+      ENGINES.forEach(function (item, eIdx) {
+        var row = doc.createElement("div");
+        row.className = "matrix-row" + (eIdx === 0 ? " selected" : "");
+        var labelBtn = doc.createElement("button");
+        labelBtn.type = "button";
+        labelBtn.className = "matrix-label";
+        labelBtn.textContent = item[0];
+        row.appendChild(labelBtn);
+        for (var r = 0; r < 3; r++) {
+          var runBtn = doc.createElement("button");
+          runBtn.type = "button";
+          runBtn.className = "matrix-run";
+          runBtn.setAttribute("data-engine", String(eIdx));
+          runBtn.setAttribute("data-run", String(r));
+          runBtn.setAttribute("aria-label", item[0] + ", прогон " + (r + 1) + " из 3, 10 вопросов");
+          for (var d = 0; d < 10; d++) {
+            runBtn.appendChild(doc.createElement("i"));
+          }
+          row.appendChild(runBtn);
+        }
+        matrix.appendChild(row);
+      });
+    }
+
+    /* 4c. Engine selection & #home Signal Routing (#route-engines, #scenario-pills, #route-prev/next/pause) */
+    var activeEngine = 0;
+    var chosenRun = null;
+    var routeButtons = $$("#route-engines button");
+    var engineButtons = $$("#engine-index .engine-button");
+    var stripPills = $$(".ss-sys-pill");
+    var matrixRows = $$("#matrix .matrix-row");
+
+    function selectEngine(index) {
+      activeEngine = wrapIdx(index, ENGINES.length);
+      var item = ENGINES[activeEngine];
+
+      routeButtons.forEach(function (b, i) {
+        var on = i === activeEngine;
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("active", on);
+        b.classList.toggle("is-active", on);
+      });
+      engineButtons.forEach(function (b, i) {
+        b.setAttribute("aria-pressed", String(i === activeEngine));
+      });
+      stripPills.forEach(function (p, i) {
+        p.classList.toggle("is-active", i === activeEngine);
+      });
+      matrixRows.forEach(function (row, i) {
+        row.classList.toggle("selected", i === activeEngine);
+      });
+
+      var curEl = $("#route-current");
+      if (curEl) curEl.textContent = pad(activeEngine + 1) + " / 08";
+
+      var numEl = $("#engine-number");
+      var nameEl = $("#engine-name");
+      var descEl = $("#engine-description");
+      var decoEl = $("#inspector-decoration");
+      if (numEl) numEl.textContent = "ENGINE / " + pad(activeEngine + 1);
+      if (nameEl) nameEl.textContent = item[0];
+      if (descEl) descEl.textContent = item[1];
+      if (decoEl) {
+        while (decoEl.firstChild) decoEl.removeChild(decoEl.firstChild);
+        decoEl.appendChild(buildGlyph(activeEngine));
+      }
+
+      if (chosenRun) {
+        chosenRun.classList.remove("chosen");
+        chosenRun = null;
+      }
+      var capEl = $("#matrix-caption");
+      if (capEl) {
+        capEl.textContent = item[0] + ": 10 вопросов × 3 независимых прогона = 30 запланированных проверок.";
+      }
+    }
+
+    routeButtons.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () { selectEngine(idx); });
+    });
+    engineButtons.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () { selectEngine(idx); });
+    });
+    stripPills.forEach(function (pill, idx) {
+      pill.addEventListener("click", function () { selectEngine(idx); });
+    });
+    $$("#matrix .matrix-label").forEach(function (btn, idx) {
+      btn.addEventListener("click", function () { selectEngine(idx); });
+    });
+    $$("#matrix .matrix-run").forEach(function (block) {
+      block.addEventListener("click", function () {
+        var eIdx = Number(block.getAttribute("data-engine")) || 0;
+        var rIdx = Number(block.getAttribute("data-run")) || 0;
+        selectEngine(eIdx);
+        chosenRun = block;
+        block.classList.add("chosen");
+        var cap = $("#matrix-caption");
+        if (cap) {
+          cap.textContent = ENGINES[eIdx][0] + ". Прогон " + (rIdx + 1) + " из 3. 10 вопросов в новом диалоге. Всего для этой системы запланировано 30 проверок.";
+        }
+      });
+    });
+
+    var prevBtn = $("#route-prev");
+    var nextBtn = $("#route-next");
+    var pauseBtn = $("#route-pause");
+    if (prevBtn) prevBtn.addEventListener("click", function () { selectEngine(activeEngine - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { selectEngine(activeEngine + 1); });
     if (pauseBtn) {
+      var paused = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.textContent = paused ? "▶" : "Ⅱ";
       pauseBtn.addEventListener("click", function () {
         paused = !paused;
-        pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+        pauseBtn.setAttribute("aria-pressed", String(paused));
+        pauseBtn.setAttribute("aria-label", paused ? "Продолжить анимацию" : "Приостановить анимацию");
         pauseBtn.textContent = paused ? "▶" : "Ⅱ";
       });
     }
-    stripPills.forEach(function (pill, k) {
-      pill.addEventListener("click", function () { renderRoute(k); });
+
+    var scenarioButtons = $$("#scenario-pills button");
+    var routeQuestionEl = $("#route-question");
+    var routeInputCodeEl = $(".route-question .mono");
+
+    function selectScenario(index) {
+      var safeIdx = wrapIdx(index, SCENARIOS.length);
+      scenarioButtons.forEach(function (b, i) {
+        var on = i === safeIdx;
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("active", on);
+        b.classList.toggle("is-active", on);
+      });
+      if (routeQuestionEl) routeQuestionEl.textContent = SCENARIOS[safeIdx];
+      if (routeInputCodeEl) routeInputCodeEl.textContent = "INPUT / " + pad(safeIdx + 1);
+    }
+
+    scenarioButtons.forEach(function (btn, idx) {
+      btn.addEventListener("click", function () { selectScenario(idx); });
     });
-    renderRoute(0);
-    setInterval(function () { if (!paused) renderRoute(idx + 1); }, 4200);
-  }
+
+    if (routeButtons.length || engineButtons.length) selectEngine(0);
+    if (scenarioButtons.length) selectScenario(0);
+
+    /* 4d. #visibility: Example switcher (#example-next) */
+    var EXAMPLES = [
+      ["Кому заказать ", "корпоративный сайт", " для производственной компании?"],
+      ["Как выбрать ", "поставщика оборудования", " для нового цеха?"],
+      ["Какой ", "сервис автоматизации", " подойдёт для отдела продаж?"],
+      ["Где найти ", "сервисный центр", " для ремонта техники?"]
+    ];
+    var exampleIndex = 0;
+    var exampleNextBtn = $("#example-next");
+    var exampleQuestionEl = $("#example-question");
+    var answerStepItems = $$("#answer-steps li");
+
+    if (exampleNextBtn && exampleQuestionEl) {
+      exampleNextBtn.addEventListener("click", function () {
+        exampleIndex = wrapIdx(exampleIndex + 1, EXAMPLES.length);
+        var ex = EXAMPLES[exampleIndex];
+        while (exampleQuestionEl.firstChild) exampleQuestionEl.removeChild(exampleQuestionEl.firstChild);
+        exampleQuestionEl.appendChild(doc.createTextNode("«" + ex[0]));
+        var mark = doc.createElement("mark");
+        mark.textContent = ex[1];
+        exampleQuestionEl.appendChild(mark);
+        exampleQuestionEl.appendChild(doc.createTextNode(ex[2] + "»"));
+        answerStepItems.forEach(function (item, idx) {
+          item.classList.toggle("active", idx === exampleIndex);
+        });
+      });
+    }
+
+    /* 4e. #method: Phase tabs (#method-controls) */
+    var PHASES = [
+      ["Сравниваем восемь AI-систем", "Задаём одинаковый набор вопросов восьми системам. Смотрим, какие компании они называют и на какие источники ссылаются.", "Каждая строка: одна нейросеть. Каждый блок: десять вопросов."],
+      ["Проверяем повторяемость", "Каждый набор вопросов повторяем трижды в независимых диалогах. Так можно увидеть различия между ответами.", "Три группы в строке обозначают три независимых прогона."],
+      ["Собираем полную выборку", "Для десяти вопросов планируем 240 проверок. Отдельно учитываем недоступные системы и ответы, которые нельзя использовать в анализе.", "Одна точка обозначает одну запланированную проверку. Это схема объёма работ, а не клиентские результаты."]
+    ];
+    var methodButtons = $$("#method-controls button");
+    methodButtons.forEach(function (button, index) {
+      button.addEventListener("click", function () {
+        if (matrix) matrix.dataset.phase = String(index);
+        methodButtons.forEach(function (b, i) {
+          var on = i === index;
+          b.setAttribute("aria-pressed", String(on));
+          b.classList.toggle("is-active", on);
+        });
+        var t = $("#phase-title");
+        var d = $("#phase-description");
+        var c = $("#matrix-caption");
+        if (t && PHASES[index]) t.textContent = PHASES[index][0];
+        if (d && PHASES[index]) d.textContent = PHASES[index][1];
+        if (c && PHASES[index]) c.textContent = PHASES[index][2];
+        if (chosenRun) {
+          chosenRun.classList.remove("chosen");
+          chosenRun = null;
+        }
+      });
+    });
+
+    /* 4f. #report: Report sections viewer (#report-nav, #report-next) */
+    var REPORTS = [
+      ["Обзор AI-видимости", "Сводная картина присутствия компании в исследованной выборке.", ["Объём запланированных проверок", "Количество пригодных для анализа ответов", "Распределение упоминаний по AI-системам", "Ограничения исследования"]],
+      ["Анализ конкурентов", "Сравнение с компаниями, которые появляются в ответах по согласованным вопросам.", ["Списки названных компаний", "Сравнение с выбранными конкурентами", "Вопросы, по которым встречаются конкуренты", "Различия в представлении предложений"]],
+      ["Анализ источников", "Изучение доступных источников и представления компании в интернете.", ["Страницы собственного сайта", "Публикации и профили организации", "Источники, указанные в ответах", "Противоречия и недостающие сведения"]],
+      ["Упоминания бренда", "Фиксируем случаи, когда AI называет компанию в ответе.", ["Формулировка вопроса", "Название AI-системы", "Фрагмент ответа", "Корректность описания компании"]],
+      ["Цитирования", "Отделяем фактические ссылки на источники от простого упоминания названия.", ["Адрес источника", "Страница сайта или внешний ресурс", "Связанный вопрос", "Контекст цитирования"]],
+      ["Рекомендации", "Разбираем, в каких случаях компания предлагается пользователю как вариант выбора.", ["Характер рекомендации", "Критерии выбора", "Альтернативные предложения", "Повторяемость в независимых прогонах"]],
+      ["План действий", "Определяем приоритеты дальнейшей работы с сайтом и представлением компании.", ["Проблемы и проверяемые гипотезы", "Рекомендации по страницам сайта", "Работа с внешними источниками", "Предложения по повторным замерам"]]
+    ];
+    var reportNav = $("#report-nav");
+    var reportIndex = 0;
+
+    if (reportNav && reportNav.children.length === 0) {
+      REPORTS.forEach(function (section, idx) {
+        var btn = doc.createElement("button");
+        btn.type = "button";
+        btn.className = "report-button";
+        btn.setAttribute("aria-pressed", String(idx === 0));
+        var num = doc.createElement("span");
+        num.className = "mono muted";
+        num.textContent = pad(idx + 1);
+        btn.appendChild(num);
+        btn.appendChild(doc.createTextNode(section[0]));
+        reportNav.appendChild(btn);
+      });
+    }
+
+    function showReport(index) {
+      reportIndex = wrapIdx(index, REPORTS.length);
+      var s = REPORTS[reportIndex];
+      var pageEl = $("#report-page");
+      var titleEl = $("#report-title");
+      var descEl = $("#report-description");
+      var fieldsEl = $("#report-fields");
+      if (pageEl) pageEl.textContent = pad(reportIndex + 1) + " / 07";
+      if (titleEl) titleEl.textContent = s[0];
+      if (descEl) descEl.textContent = s[1];
+      if (fieldsEl) {
+        while (fieldsEl.firstChild) fieldsEl.removeChild(fieldsEl.firstChild);
+        s[2].forEach(function (f) {
+          var li = doc.createElement("li");
+          li.textContent = f;
+          fieldsEl.appendChild(li);
+        });
+      }
+      $$("#report-nav .report-button").forEach(function (b, i) {
+        b.setAttribute("aria-pressed", String(i === reportIndex));
+      });
+    }
+
+    $$("#report-nav .report-button").forEach(function (b, i) {
+      b.addEventListener("click", function () { showReport(i); });
+    });
+    var reportNextBtn = $("#report-next");
+    if (reportNextBtn) {
+      reportNextBtn.addEventListener("click", function () { showReport(reportIndex + 1); });
+    }
+    if (reportNav || reportNextBtn) showReport(0);
+
+    /* 4g. #calculator: Audit cost and checks calculator (#q-minus, #q-plus, #q-range, #calc-viz) */
+    var range = $("#q-range");
+    var calcViz = $("#calc-viz");
+    if (calcViz && calcViz.children.length === 0) {
+      for (var bi = 0; bi < 8; bi++) {
+        var band = doc.createElement("div");
+        band.className = "calc-band";
+        band.appendChild(doc.createElement("i"));
+        calcViz.appendChild(band);
+      }
+    }
+    if (range) {
+      var syncBands = function (q) {
+        var ratio = q / 50;
+        $$("#calc-viz .calc-band i").forEach(function (bar) {
+          bar.style.transform = "scaleX(" + ratio + ")";
+        });
+      };
+      var calcAll = function () {
+        var raw = Number(range.value) || 10;
+        var q = Math.max(10, Math.min(50, Math.round(raw / 10) * 10));
+        range.value = String(q);
+        var price = 59000 + ((q - 10) / 10) * 15000;
+        var priceText = "от " + price.toLocaleString("ru-RU") + " ₽";
+        var qv = $("#q-value");
+        var cp = $("#calc-price");
+        var cc = $("#calc-checks");
+        var cf = $("#calc-formula");
+        if (qv) {
+          if ("value" in qv && qv.tagName === "OUTPUT") {
+            try { qv.value = String(q); } catch (e) {}
+          }
+          qv.textContent = String(q);
+        }
+        if (cp) {
+          if ("value" in cp && cp.tagName === "OUTPUT") {
+            try { cp.value = priceText; } catch (e) {}
+          }
+          cp.textContent = priceText;
+        }
+        if (cc) cc.textContent = (q * 8 * 3).toLocaleString("ru-RU");
+        if (cf) cf.textContent = q + " вопросов × 8 систем × 3 прогона";
+        var mn = $("#q-minus");
+        var pl = $("#q-plus");
+        if (mn) mn.disabled = q <= 10;
+        if (pl) pl.disabled = q >= 50;
+        syncBands(q);
+      };
+      var stepCalc = function (delta) {
+        var cur = Number(range.value) || 10;
+        range.value = String(Math.max(10, Math.min(50, cur + delta)));
+        calcAll();
+      };
+      range.addEventListener("input", calcAll);
+      range.addEventListener("change", calcAll);
+      var mn0 = $("#q-minus");
+      var pl0 = $("#q-plus");
+      if (mn0) mn0.addEventListener("click", function () { stepCalc(-10); });
+      if (pl0) pl0.addEventListener("click", function () { stepCalc(10); });
+      calcAll();
+    }
+  })();
 
   /* 5. Lead Form Bridge: every <form> that has a [name="contact"] field
      (#lead-form on /, #seo-lead-form, #aeo-lead-form, #geo-lead-form, #kazan-lead-form,
