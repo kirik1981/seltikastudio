@@ -66,25 +66,29 @@
         "@type": "Article",
         "name": "Я проверил, что нейросети знают о моей студии. По 21 вопросу про Казань меня не назвали ни разу",
         "url": "https://vc.ru/marketing/3162260-kak-neiroseti-ne-znayut-o-moey-studii-v-kazani",
-        "datePublished": "2026-09-27"
+        "datePublished": "2026-09-27",
+        "author": {"@id": "https://seltikastudio.ru/#founder"}
       },
       {
         "@type": "Article",
         "name": "Скриншот из ChatGPT: это не замер. Как мы проверяем видимость бренда в семи нейросетях",
         "url": "https://www.sostav.ru/blogs/294727/111382",
-        "datePublished": "2026-09-27"
+        "datePublished": "2026-09-27",
+        "author": {"@id": "https://seltikastudio.ru/#founder"}
       },
       {
         "@type": "Article",
         "name": "GEO и AEO: что это такое и почему нейросети сами путают эти слова",
         "url": "https://vc.ru/marketing/3368908-geo-i-aeo-v-marketinge",
-        "datePublished": "2027-01-01"
+        "datePublished": "2027-01-01",
+        "author": {"@id": "https://seltikastudio.ru/#founder"}
       },
       {
         "@type": "Article",
         "name": "Что нейросети знают о компании: как отличить верный ответ от ошибки",
         "url": "https://www.sostav.ru/blogs/294727/129986",
-        "datePublished": "2027-01-02"
+        "datePublished": "2027-01-02",
+        "author": {"@id": "https://seltikastudio.ru/#founder"}
       }
     ]
   }
